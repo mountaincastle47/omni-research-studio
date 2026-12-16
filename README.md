@@ -14,6 +14,10 @@
 
 ---
 
+> [!IMPORTANT]
+> **OmniResearch Studio v2 (Native Rust + Tauri v2) is now available!**
+> This repository hosts the legacy Python / PyQt6 v1 edition. Active development and new releases have moved to **[mountaincastle47/omni-research-studio-v2](https://github.com/mountaincastle47/omni-research-studio-v2)** — download the latest standalone binary from **[v2 Releases](https://github.com/mountaincastle47/omni-research-studio-v2/releases/latest)**.
+
 ## Overview
 
 **OmniResearch Studio** is a sovereign research environment engineered for researchers, engineers, and analysts who require uncompromising grounded intelligence. Unlike conventional LLM wrappers that produce hallucinated overviews, OmniResearch Studio enforces strict citation provenance down to specific document pages, isolates empirical contradictions in a dedicated matrix, and runs completely locally with sandboxed OS isolation and user-space credential isolation.
