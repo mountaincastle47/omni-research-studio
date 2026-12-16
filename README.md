@@ -1,12 +1,16 @@
+<div align="center">
+
 # OmniResearch Studio
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![PyQt6](https://img.shields.io/badge/GUI-PyQt6-green.svg)](https://www.riverbankcomputing.com/software/pyqt/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Platform: Windows 10/11 64-bit](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue)](https://microsoft.com/windows)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/fdjs3tizpw)
+**A standalone, local-first research workstation combining multi-perspective web grounding, strict citation verification, and epistemic synthesis.**
 
-> A standalone, local-first research workstation combining multi-perspective web grounding, strict citation verification, and epistemic synthesis.
+[![Download Release](https://img.shields.io/github/v/release/mountaincastle47/omni-research-studio?label=Download&style=for-the-badge&color=4c1)](https://github.com/mountaincastle47/omni-research-studio/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%2064--bit-0078D6?style=for-the-badge)](https://microsoft.com/windows)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0284C7?style=for-the-badge)](LICENSE)
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/fdjs3tizpw)
+
+</div>
 
 ---
 
