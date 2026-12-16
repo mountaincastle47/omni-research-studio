@@ -6,11 +6,12 @@ and responsive mobile follow-up Q&A over local Wi-Fi with PIN authentication.
 from __future__ import annotations
 
 import asyncio
+import hmac
 import io
 import json
 import logging
 from pathlib import Path
-import random
+import secrets
 import socket
 import threading
 import time
@@ -88,9 +89,9 @@ MOBILE_HTML_TEMPLATE = """<!DOCTYPE html>
   </header>
 
   <div class="nav-tabs">
-    <div class="nav-tab active" onclick="switchTab('reportPane')">Report</div>
-    <div class="nav-tab" onclick="switchTab('audioPane')">Audio</div>
-    <div class="nav-tab" onclick="switchTab('qaPane')">Q&A</div>
+    <div class="nav-tab active" onclick="switchTab('reportPane', this)">Report</div>
+    <div class="nav-tab" onclick="switchTab('audioPane', this)">Audio</div>
+    <div class="nav-tab" onclick="switchTab('qaPane', this)">Q&A</div>
   </div>
 
   <div class="pane active" id="reportPane">
@@ -123,11 +124,28 @@ MOBILE_HTML_TEMPLATE = """<!DOCTYPE html>
   <script>
     const pin = "{pin}";
 
-    function switchTab(paneId) {
+    function switchTab(paneId, tabEl) {
       document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       document.getElementById(paneId).classList.add('active');
-      event.target.classList.add('active');
+      if (tabEl) tabEl.classList.add('active');
+    }
+
+    function appendChatMessage(sender, text, isError) {
+      const box = document.getElementById('chatBox');
+      const msg = document.createElement('div');
+      msg.className = 'chat-msg';
+      const userSpan = document.createElement('span');
+      userSpan.className = 'chat-user';
+      if (isError) userSpan.style.color = '#F87171';
+      userSpan.textContent = sender + ':';
+      const bodyDiv = document.createElement('div');
+      bodyDiv.className = 'chat-bot';
+      bodyDiv.textContent = text;
+      msg.appendChild(userSpan);
+      msg.appendChild(bodyDiv);
+      box.appendChild(msg);
+      box.scrollTop = box.scrollHeight;
     }
 
     async function loadReport() {
@@ -137,7 +155,12 @@ MOBILE_HTML_TEMPLATE = """<!DOCTYPE html>
         const data = await resp.json();
         document.getElementById('reportContent').innerHTML = data.html || "<p>No active synthesis generated.</p>";
       } catch (err) {
-        document.getElementById('reportContent').innerHTML = "<p style='color:#F87171;'>Failed to load report: " + err.message + "</p>";
+        const container = document.getElementById('reportContent');
+        container.textContent = '';
+        const errP = document.createElement('p');
+        errP.style.color = '#F87171';
+        errP.textContent = "Failed to load report: " + err.message;
+        container.appendChild(errP);
       }
     }
 
@@ -147,9 +170,7 @@ MOBILE_HTML_TEMPLATE = """<!DOCTYPE html>
       if (!text) return;
       input.value = '';
 
-      const box = document.getElementById('chatBox');
-      box.innerHTML += `<div class="chat-msg"><span class="chat-user">You:</span><div class="chat-bot">${text}</div></div>`;
-      box.scrollTop = box.scrollHeight;
+      appendChatMessage('You', text, false);
 
       try {
         const resp = await fetch('/api/followup?pin=' + pin, {
@@ -158,10 +179,9 @@ MOBILE_HTML_TEMPLATE = """<!DOCTYPE html>
           body: JSON.stringify({question: text})
         });
         const data = await resp.json();
-        box.innerHTML += `<div class="chat-msg"><span class="chat-user">OmniResearch:</span><div class="chat-bot">${data.answer}</div></div>`;
-        box.scrollTop = box.scrollHeight;
+        appendChatMessage('OmniResearch', data.answer || '', false);
       } catch (err) {
-        box.innerHTML += `<div class="chat-msg"><span class="chat-user" style="color:#F87171;">Error:</span><div class="chat-bot">${err.message}</div></div>`;
+        appendChatMessage('Error', err.message, true);
       }
     }
 
@@ -178,7 +198,7 @@ class MobileMirrorServer:
     def __init__(self, port: int = 8484) -> None:
         self.port = port
         self.lan_ip = get_local_lan_ip()
-        self.pin = f"{random.randint(100000, 999999)}"
+        self.pin = f"{secrets.randbelow(900000) + 100000}"
         self._server: Optional[uvicorn.Server] = None
         self._thread: Optional[threading.Thread] = None
         self._process: Optional[Any] = None
@@ -208,7 +228,7 @@ class MobileMirrorServer:
 
     def _verify_pin(self, pin: Optional[str] = Query(None), x_pin: Optional[str] = Header(None)) -> bool:
         provided = pin or x_pin
-        if provided != self.pin:
+        if not hmac.compare_digest(str(provided or ""), self.pin):
             raise HTTPException(status_code=401, detail="Invalid or missing access PIN")
         return True
 
@@ -223,7 +243,7 @@ class MobileMirrorServer:
 
         @app.get("/", response_class=HTMLResponse)
         async def serve_mobile_ui(pin: Optional[str] = Query(None)):
-            if pin != self.pin:
+            if not hmac.compare_digest(str(pin or ""), self.pin):
                 return HTMLResponse(
                     "<h3>401 Unauthorized: Valid ?pin= required to access OmniResearch LAN Mirror.</h3>",
                     status_code=401,

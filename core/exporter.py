@@ -212,11 +212,20 @@ def build_html_report(
     raw_prompt = str(meta.get("raw_prompt") or meta.get("query") or kwargs.get("raw_prompt") or kwargs.get("query") or "").strip()
     if not raw_prompt and len(title.strip()) >= 80:
         raw_prompt = title.strip()
-    doc_title = extract_clean_report_title(
-        markdown_text,
-        fallback_title=title if (len(title.strip()) < 80 and "\n" not in title and title.strip() != raw_prompt) else "",
-        language=language,
-    )
+    clean_explicit_title = title.strip() if title else ""
+    if (
+        clean_explicit_title
+        and len(clean_explicit_title) < 80
+        and "\n" not in clean_explicit_title
+        and clean_explicit_title != raw_prompt
+    ):
+        doc_title = clean_explicit_title
+    else:
+        doc_title = extract_clean_report_title(
+            markdown_text,
+            fallback_title="",
+            language=language,
+        )
     body_md = strip_report_header(markdown_text)
     bibliography = collect_bibliography(markdown_text, documents)
     by_id = {d.cite_id: d for d in bibliography}
@@ -420,11 +429,20 @@ def build_pdf_html(
     raw_prompt = str(meta.get("raw_prompt") or meta.get("query") or kwargs.get("raw_prompt") or kwargs.get("query") or "").strip()
     if not raw_prompt and len(title.strip()) >= 80:
         raw_prompt = title.strip()
-    doc_title = extract_clean_report_title(
-        markdown_text,
-        fallback_title=title if (len(title.strip()) < 80 and "\n" not in title and title.strip() != raw_prompt) else "",
-        language=language,
-    )
+    clean_explicit_title = title.strip() if title else ""
+    if (
+        clean_explicit_title
+        and len(clean_explicit_title) < 80
+        and "\n" not in clean_explicit_title
+        and clean_explicit_title != raw_prompt
+    ):
+        doc_title = clean_explicit_title
+    else:
+        doc_title = extract_clean_report_title(
+            markdown_text,
+            fallback_title="",
+            language=language,
+        )
     body_md = strip_report_header(markdown_text)
     bibliography = collect_bibliography(markdown_text, documents)
 

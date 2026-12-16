@@ -6,6 +6,8 @@ Tier-2 deep web ingestion, .omni project persistence, and executive HTML/PDF exp
 
 from __future__ import annotations
 
+BMAC_URL = "https://buymeacoffee.com/fdjs3tizpw"
+
 import datetime
 from dataclasses import asdict
 from pathlib import Path
@@ -843,6 +845,19 @@ class MainWindow(QMainWindow):
         strip_layout.addWidget(self.btn_mobile_server)
         strip_layout.addWidget(self.status_controls_container)
 
+        self.btn_support_bmac = QPushButton("☕", self)
+        self.btn_support_bmac.setObjectName("SupportBmacBtn")
+        self.btn_support_bmac.setFixedSize(26, 22)
+        self.btn_support_bmac.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_support_bmac.setToolTip(get_text("tooltip_support_bmac", self.current_language))
+        self.btn_support_bmac.setStyleSheet(
+            "QPushButton { background: transparent; color: #8B949E; border: none; "
+            "font-size: 13px; padding: 0px; border-radius: 4px; } "
+            "QPushButton:hover { background-color: #1E293B; color: #FBBF24; }"
+        )
+        self.btn_support_bmac.clicked.connect(self._on_open_support_bmac)
+        strip_layout.addWidget(self.btn_support_bmac)
+
         root_layout.addWidget(status_strip)
 
         # Split-screen non-modal dockable Source Document Inspector
@@ -1349,6 +1364,8 @@ class MainWindow(QMainWindow):
             self.btn_cancel.setToolTip(get_text("tooltip_cancel_task", lang))
         if self.active_worker is None:
             self._set_status(get_text("welcome_step1", lang))
+        if hasattr(self, "btn_support_bmac"):
+            self.btn_support_bmac.setToolTip(get_text("tooltip_support_bmac", lang))
 
         # Ensure all child input and tab sub-controls have non-empty localized tooltips
         for le in self.findChildren(QLineEdit):
@@ -2851,6 +2868,13 @@ class MainWindow(QMainWindow):
         self.action_diagnostics = QAction(get_text("menu_diagnostics", self.current_language), self)
         self.action_diagnostics.triggered.connect(self._on_open_diagnostics)
         self.help_menu.addAction(self.action_diagnostics)
+        self.help_menu.addSeparator()
+        self.action_support_bmac = QAction(get_text("menu_support_bmac", self.current_language), self)
+        self.action_support_bmac.triggered.connect(self._on_open_support_bmac)
+        self.help_menu.addAction(self.action_support_bmac)
+
+    def _on_open_support_bmac(self) -> None:
+        QDesktopServices.openUrl(QUrl(BMAC_URL))
 
     def _on_open_preferences(self) -> None:
         dlg = SettingsDialog(config_manager=self.config_manager, lang=self.current_language, parent=self)
@@ -2929,6 +2953,8 @@ class MainWindow(QMainWindow):
             self.help_menu.setTitle(get_text("menu_help", lang))
             if hasattr(self, "action_diagnostics"):
                 self.action_diagnostics.setText(get_text("menu_diagnostics", lang))
+            if hasattr(self, "action_support_bmac"):
+                self.action_support_bmac.setText(get_text("menu_support_bmac", lang))
 
     def _setup_global_shortcuts(self) -> None:
         """Bind productivity accelerators across the application."""

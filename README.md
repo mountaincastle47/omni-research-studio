@@ -4,6 +4,7 @@
 [![PyQt6](https://img.shields.io/badge/GUI-PyQt6-green.svg)](https://www.riverbankcomputing.com/software/pyqt/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Windows 10/11 64-bit](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue)](https://microsoft.com/windows)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/fdjs3tizpw)
 
 > A standalone, local-first research workstation combining multi-perspective web grounding, strict citation verification, and epistemic synthesis.
 
@@ -98,6 +99,12 @@ OmniResearch Studio includes an automated single-file build harness that produce
 - **Sovereign User-Space Credential Storage**: API keys are **never** stored in the application directory, executable binary, or project root. Keys are persisted strictly in standard OS user-space (`QSettings` / Windows Registry `HKCU\Software\OmniResearch\OmniResearchStudio` and `%APPDATA%\OmniResearchStudio\settings.json`).
 - **Zero Third-Party Telemetry**: OmniResearch Studio does not transmit user data, analytics, or search queries to any proprietary telemetry services. Direct requests are dispatched exclusively to the user-specified API endpoint.
 - **Client-Side Sensitive Pattern Scrubbing**: Pre-flight regex filtering automatically sanitizes accidental leaks of email addresses, Korean RRNs, IP addresses, and private keys before dispatching synthesis prompts.
+
+---
+
+## Support
+
+If you find OmniResearch Studio useful, you can support ongoing development on [Buy Me a Coffee](https://buymeacoffee.com/fdjs3tizpw).
 
 ---
 

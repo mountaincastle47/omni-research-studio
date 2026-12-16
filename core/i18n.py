@@ -879,6 +879,26 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "en": "More menu options",
         "ko": "추가 메뉴 항목",
     },
+    "citations": {
+        "en": "Citations",
+        "ko": "인용 건수",
+    },
+    "research_prompt": {
+        "en": "Research Prompt & Query Scope",
+        "ko": "조사 프롬프트 및 탐색 범위",
+    },
+    "sources": {
+        "en": "Active sources",
+        "ko": "활성 출처",
+    },
+    "menu_support_bmac": {
+        "en": "Support Development (Buy Me a Coffee)",
+        "ko": "개발 후원 (Buy Me a Coffee)",
+    },
+    "tooltip_support_bmac": {
+        "en": "Support OmniResearch Studio on Buy Me a Coffee",
+        "ko": "Buy Me a Coffee에서 OmniResearch Studio 개발 후원하기",
+    },
 }
 
 import logging
